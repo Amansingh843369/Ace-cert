@@ -149,7 +149,6 @@ export default function CertificateVerificationPage() {
                   onChange={(event) =>
                     updateField('companyName', event.target.value)
                   }
-                  placeholder="Registered company name"
                   required
                   value={form.companyName}
                 />
@@ -178,7 +177,6 @@ export default function CertificateVerificationPage() {
                   onChange={(event) =>
                     updateField('registeredEmail', event.target.value)
                   }
-                  placeholder="Registered email address"
                   required
                   type="email"
                   value={form.registeredEmail}
@@ -208,7 +206,6 @@ export default function CertificateVerificationPage() {
                   onChange={(event) =>
                     updateField('certificateNumber', event.target.value)
                   }
-                  placeholder="e.g. QMS 260703 00087"
                   required
                   value={form.certificateNumber}
                 />
