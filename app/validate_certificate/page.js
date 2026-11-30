@@ -4,7 +4,6 @@ import { useState } from 'react';
 import {
   BadgeCheck,
   Building2,
-  CalendarDays,
   Hash,
   Mail,
   Search,
@@ -18,15 +17,6 @@ const statusLabels = {
   revoked: 'Revoked',
   'not-yet-valid': 'Not yet valid',
 };
-
-function formatDate(value) {
-  if (!value) return 'Not specified';
-
-  return new Intl.DateTimeFormat('en', {
-    dateStyle: 'medium',
-    timeZone: 'UTC',
-  }).format(new Date(`${value}T00:00:00Z`));
-}
 
 export default function CertificateVerificationPage() {
   const [form, setForm] = useState({
@@ -302,30 +292,6 @@ export default function CertificateVerificationPage() {
                   </dt>
                   <dd className="mt-1 break-words font-semibold text-[#0B1739]">
                     {certificate.standard}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    Issue date
-                  </dt>
-                  <dd className="mt-1 inline-flex items-center gap-2 font-semibold text-[#0B1739]">
-                    <CalendarDays
-                      aria-hidden="true"
-                      className="h-4 w-4 text-slate-500"
-                    />
-                    {formatDate(certificate.issueDate)}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    Expiry date
-                  </dt>
-                  <dd className="mt-1 inline-flex items-center gap-2 font-semibold text-[#0B1739]">
-                    <CalendarDays
-                      aria-hidden="true"
-                      className="h-4 w-4 text-slate-500"
-                    />
-                    {formatDate(certificate.expiryDate)}
                   </dd>
                 </div>
               </dl>
