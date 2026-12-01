@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -69,7 +67,7 @@ export default function AboutSection({
                 src={imageSrc}
                 alt={content.backgroundImageAlt ?? imageAlt}
                 fill
-                sizes="(max-width: 1024px) 85vw, 500px"
+                sizes="(max-width: 639px) 85vw, 460px"
                 className="object-cover transition-transform duration-700 hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
@@ -86,7 +84,7 @@ export default function AboutSection({
                   src={overlayImageSrc}
                   alt={content.foregroundImageAlt ?? overlayImageAlt}
                   fill
-                  sizes="(max-width: 1024px) 70vw, 400px"
+                  sizes="(max-width: 639px) 40vw, 230px"
                   className="object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>

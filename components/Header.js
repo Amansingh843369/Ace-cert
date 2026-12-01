@@ -28,7 +28,14 @@ export default function Header() {
   const headerRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    let scrollFrame = null;
+    const onScroll = () => {
+      if (scrollFrame !== null) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 50);
+        scrollFrame = null;
+      });
+    };
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
         setServicesOpen(false);
@@ -48,12 +55,13 @@ export default function Header() {
       }
     };
 
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("click", onDocumentClick);
 
     return () => {
       window.removeEventListener("scroll", onScroll);
+      if (scrollFrame !== null) window.cancelAnimationFrame(scrollFrame);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("click", onDocumentClick);
     };

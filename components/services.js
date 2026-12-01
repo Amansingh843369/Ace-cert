@@ -1,5 +1,3 @@
-"use client";
-
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -89,7 +87,7 @@ export default function ServicesSection({
 
         {/* The Moving Track */}
         <div
-          className="flex gap-4 sm:gap-6 animate-marquee hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] px-3"
+          className="services-marquee-track flex gap-4 sm:gap-6 hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] px-3"
           style={{ "--marquee-duration": `${services.length * 3.5}s` }}
         >
           {extendedServices.map((service, index) => {
@@ -153,23 +151,6 @@ export default function ServicesSection({
         </Link>
       </div>
 
-      {/* Custom CSS for Infinite Scroll Animation */}
-      <style jsx>{`
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(calc(-50% - 12px)); }
-        }
-        .animate-marquee {
-          animation: marquee var(--marquee-duration, 35s) linear infinite;
-          width: max-content;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .animate-marquee {
-            animation: none;
-            overflow-x: auto;
-          }
-        }
-      `}</style>
     </section>
   );
 }

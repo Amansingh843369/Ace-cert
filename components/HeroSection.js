@@ -1,67 +1,6 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-
-const defaultTypewriterPhrases = ["For Achieve", "For Compliance", "For Excellence"];
-
-// --- Typewriter Component ---
-function TypewriterText({ phrases }) {
-  const typewriterPhrases =
-    phrases?.length ? phrases : defaultTypewriterPhrases;
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [visibleText, setVisibleText] = useState("");
-  const [deleting, setDeleting] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
-
-  useEffect(() => {
-    const phrase = typewriterPhrases[phraseIndex];
-    
-    const typeSpeed = 80;
-    const deleteSpeed = 40;
-    const pauseTime = 2000; 
-
-    let timer;
-
-    if (!deleting && !isPaused) {
-      if (visibleText !== phrase) {
-        timer = window.setTimeout(() => {
-          setVisibleText(phrase.slice(0, visibleText.length + 1));
-        }, typeSpeed);
-      } else {
-        timer = window.setTimeout(() => {
-          setIsPaused(true);
-        }, pauseTime);
-      }
-    } else if (isPaused) {
-      timer = window.setTimeout(() => {
-        setIsPaused(false);
-        setDeleting(true);
-      }, 100);
-    } else {
-      if (visibleText !== "") {
-        timer = window.setTimeout(() => {
-          setVisibleText(phrase.slice(0, visibleText.length - 1));
-        }, deleteSpeed);
-      } else {
-        timer = window.setTimeout(() => {
-          setDeleting(false);
-          setPhraseIndex((current) => (current + 1) % typewriterPhrases.length);
-        }, 0);
-      }
-    }
-
-    return () => window.clearTimeout(timer);
-  }, [deleting, phraseIndex, visibleText, isPaused, typewriterPhrases]);
-
-  return (
-    <span className="inline-block whitespace-nowrap font-bold text-red-700">
-      {visibleText}
-      <span className="ml-1 inline-block h-[0.85em] animate-pulse border-r-2 border-red-600 align-middle sm:border-r-[3px]" />
-    </span>
-  );
-}
+import TypewriterText from "./TypewriterText";
 
 export default function HeroSection({ content = {} }) {
   return (

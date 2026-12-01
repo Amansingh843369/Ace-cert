@@ -8,7 +8,7 @@ import PurposeSection from "../components/PurposeSection";
  import ServiceSection from "../components/services";
  import { getHomePageContent } from "../lib/sanity/homePage";
  import { certifications as fallbackCertifications } from "../data/certifications";
- import { certificationsQuery } from "../lib/sanity/queries";
+ import { homepageCertificationsQuery } from "../lib/sanity/queries";
  import { sanityClient, sanityConfigured, urlFor } from "../lib/sanity/client";
 
 export const metadata = createPageMetadata('/');
@@ -17,7 +17,7 @@ export const metadata = createPageMetadata('/');
    if (!sanityConfigured) return fallbackCertifications;
 
    try {
-     const items = await sanityClient.fetch(certificationsQuery);
+     const items = await sanityClient.fetch(homepageCertificationsQuery);
      if (!Array.isArray(items) || items.length === 0) {
        return fallbackCertifications;
      }

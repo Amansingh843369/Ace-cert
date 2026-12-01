@@ -61,6 +61,24 @@ html {
   }
 }
 
+.services-marquee-track {
+  animation: services-marquee var(--marquee-duration, 35s) linear infinite;
+  width: max-content;
+}
+
+@keyframes services-marquee {
+  to {
+    transform: translateX(calc(-50% - 12px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-marquee-track {
+    animation: none;
+    overflow-x: auto;
+  }
+}
+
 .presence-float {
   animation: presence-float 6s ease-in-out infinite;
 }
