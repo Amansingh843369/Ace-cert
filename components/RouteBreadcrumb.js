@@ -37,7 +37,6 @@ function formatRouteLabel(segment) {
 
 function isCertificationPage(pathname) {
   return (
-    pathname === '/certification' ||
     pathname.startsWith('/certification/') ||
     pathname === '/management-certification' ||
     pathname === '/gdp' ||
@@ -88,7 +87,9 @@ export default function RouteBreadcrumb() {
     { label: 'Home', href: '/' },
     ...segments.map((segment, index) => ({
       label: index === segments.length - 1
-        ? headingText || formatRouteLabel(segment)
+        ? pathname === '/certification'
+          ? 'Certifications'
+          : headingText || formatRouteLabel(segment)
         : formatRouteLabel(segment),
       href: `/${segments.slice(0, index + 1).join('/')}`,
       current: index === segments.length - 1,

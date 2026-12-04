@@ -1,5 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
+import { certifications } from "../data/certifications";
+
+const featuredCertificationHrefs = new Set([
+  "/iso-9001-2015-certification",
+  "/iso-10002-certification",
+  "/iso-14001-certification",
+  "/iso-27001-certification",
+]);
+
+const moreCertifications = certifications.filter(
+  ({ href }) => !featuredCertificationHrefs.has(href),
+);
 
 const navigation = [
   {
@@ -29,6 +41,8 @@ const navigation = [
         label: "Feedback",
         href: "mailto:info@ace-cert.com?subject=Website%20Feedback",
       },
+      { label: "Sitemap", href: "/sitemap.xml" },
+      { label: "FAQ", href: "/faq" },
     ],
   },
 ];
@@ -97,18 +111,33 @@ export default function Footer() {
           </div>
         </div>
 
+        <section className="mt-8 border-t border-white/25 pt-5">
+          <h3 className="text-xs font-bold tracking-wide sm:text-sm">
+            MORE CERTIFICATIONS &amp; STANDARDS
+          </h3>
+          <p className="mt-3 text-sm leading-7 text-slate-200">
+            {moreCertifications.map((certification, index) => (
+              <span key={certification.code}>
+                <Link
+                  href={certification.href}
+                  className={`inline-flex min-h-7 items-center transition-colors hover:text-[#FFE34A] hover:underline hover:underline-offset-2 motion-reduce:transition-none ${focusClass}`}
+                >
+                  {certification.code}
+                </Link>
+                {index < moreCertifications.length - 1 && (
+                  <span aria-hidden="true">, </span>
+                )}
+              </span>
+            ))}
+          </p>
+        </section>
+
         <div className="mt-8 border-t border-white/25 pt-4">
           <p className="text-xs text-slate-200">
             © {currentYear} ACE-CERT. All rights reserved.
           </p>
         </div>
       </div>
-      <p
-        aria-hidden="true"
-        className="pointer-events-none mt-8 select-none text-center text-[clamp(5rem,19vw,17rem)] font-bold leading-[0.8] tracking-[-0.08em] text-slate-300/45"
-      >
-        ACE-CERT
-      </p>
     </footer>
   );
 }
