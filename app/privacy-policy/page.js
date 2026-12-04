@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { createPageMetadata } from "../../lib/seo";
 
 export const metadata = createPageMetadata("/privacy-policy");
@@ -34,12 +35,18 @@ export default function PrivacyPolicyPage() {
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-12 font-sans sm:px-6 sm:py-16">
       <article className="mx-auto max-w-3xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
-        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate-500">
-          <Link href="/" className="transition-colors hover:text-red-600">
-            Home
-          </Link>
-          <span className="mx-2">/</span>
-          <span className="text-slate-800">Privacy Policy</span>
+        <nav aria-label="Breadcrumb" className="mb-5">
+          <ol className="inline-flex min-h-9 max-w-full items-center gap-1.5 overflow-hidden rounded-full border border-red-100 bg-white/90 px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm backdrop-blur-sm sm:min-h-10 sm:gap-2 sm:px-4 sm:text-sm">
+            <li className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <Link href="/" className="transition-colors hover:text-red-700">
+                Home
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5 text-red-500 sm:h-4 sm:w-4" aria-hidden="true" />
+            </li>
+            <li>
+              <span aria-current="page" className="text-red-700">Privacy Policy</span>
+            </li>
+          </ol>
         </nav>
 
         <p className="text-sm font-semibold uppercase tracking-wider text-red-600">

@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import RouteBreadcrumb from "../components/RouteBreadcrumb";
 
 export const metadata = {
   metadataBase: new URL("https://ace-cert.com"),
@@ -72,6 +73,7 @@ export default function RootLayout({ children }) {
           }}
         />
           <Header />
+        <RouteBreadcrumb />
         {children}
         <Footer />
       </body>
