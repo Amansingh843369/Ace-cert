@@ -9,11 +9,6 @@ const navigation = [
       { label: "Certifications", href: "/certification" },
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
-    ],
-  },
-  {
-    title: "EXPLORE",
-    links: [
       { label: "Verify Certificate", href: "/validate_certificate" },
       { label: "Privacy Policy", href: "/privacy-policy" },
       {
@@ -62,7 +57,7 @@ export default function Footer() {
             </a>
           </div>
 
-          <div className="mt-9 grid gap-8 sm:mt-12 lg:grid-cols-[auto_auto_minmax(0,1fr)] lg:items-start lg:gap-x-14">
+          <div className="mt-9 grid gap-8 sm:mt-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start lg:gap-x-14">
             {navigation.map((group) => (
               <nav key={group.title} aria-label={group.title}>
                 <h3 className="text-xs font-bold tracking-wide sm:text-sm">
@@ -93,7 +88,7 @@ export default function Footer() {
               >
                 MORE CERTIFICATIONS &amp; STANDARDS
               </h3>
-              <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 xl:grid-cols-4">
+              <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 xl:grid-cols-5">
                 {certifications.map((certification) => (
                   <li key={certification.code}>
                     <Link href={certification.href} className={linkClass}>
