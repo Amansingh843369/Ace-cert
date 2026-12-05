@@ -49,7 +49,7 @@ export default function Footer() {
           </a>
         </div>
 
-        <div className="mt-9 flex flex-wrap gap-x-14 gap-y-8 sm:mt-12 sm:gap-x-20">
+        <div className="mt-9 grid gap-8 sm:mt-12 lg:grid-cols-[auto_auto_minmax(0,1fr)] lg:items-start lg:gap-x-14">
           {navigation.map((group) => (
             <nav key={group.title} aria-label={group.title}>
               <h3 className="text-xs font-bold tracking-wide sm:text-sm">
@@ -72,31 +72,28 @@ export default function Footer() {
               </ul>
             </nav>
           ))}
-        </div>
 
-        <section
-          aria-labelledby="more-certifications"
-          className="mt-10 border-t border-white/25 pt-6"
-        >
-          <h3
-            id="more-certifications"
-            className="text-xs font-bold tracking-wide sm:text-sm"
-          >
-            MORE CERTIFICATIONS &amp; STANDARDS
-          </h3>
-          <p className="mt-3 text-sm leading-8 text-slate-200">
-            {certifications.map((certification, index) => (
-              <span key={certification.code}>
-                <Link href={certification.href} className={linkClass}>
-                  {certification.code}
-                </Link>
-                {index < certifications.length - 1 && (
-                  <span aria-hidden="true">, </span>
-                )}
-              </span>
-            ))}
-          </p>
-        </section>
+          <section aria-labelledby="more-certifications">
+            <h3
+              id="more-certifications"
+              className="text-xs font-bold tracking-wide sm:text-sm"
+            >
+              MORE CERTIFICATIONS &amp; STANDARDS
+            </h3>
+            <p className="mt-2 text-sm leading-7 text-slate-200">
+              {certifications.map((certification, index) => (
+                <span key={certification.code}>
+                  <Link href={certification.href} className={linkClass}>
+                    {certification.code}
+                  </Link>
+                  {index < certifications.length - 1 && (
+                    <span aria-hidden="true">, </span>
+                  )}
+                </span>
+              ))}
+            </p>
+          </section>
+        </div>
 
         <div className="mt-8 border-t border-white/25 pt-4">
           <p className="text-xs text-slate-200">
@@ -104,16 +101,14 @@ export default function Footer() {
           </p>
         </div>
 
-        <div
-          className="relative -mx-5 mt-4 h-[130px] overflow-hidden sm:-mx-8 sm:h-[180px] lg:-mx-10 lg:h-[230px]"
+    <div
+          className="relative -mx-5 mt-4 h-[150px] overflow-hidden sm:-mx-8 sm:h-[210px] lg:-mx-10 lg:h-[280px]"
           aria-hidden="true"
         >
           <div
-            className="absolute inset-x-0 bottom-[-0.16em] select-none whitespace-nowrap text-center font-black leading-none tracking-[-0.075em] text-white/[0.07]"
+            className="absolute inset-x-0 bottom-[-0.14em] select-none whitespace-nowrap text-center font-black leading-none tracking-[-0.075em] text-white"
             style={{
-              fontSize: "clamp(4.5rem, 15vw, 18rem)",
-              WebkitTextStroke: "1.5px rgba(255,255,255,0.32)",
-              paintOrder: "stroke fill",
+              fontSize: "clamp(7.5rem, 19vw, 23rem)",
             }}
           >
             ACE-CERT
