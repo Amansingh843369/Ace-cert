@@ -100,7 +100,7 @@ export default function Footer() {
             ))}
           </div>
 
-          <div className="relative aspect-[2.4/1] w-full overflow-hidden rounded-xl border border-white/20 shadow-lg lg:max-w-162.5 lg:justify-self-end">
+          <div className="relative aspect-[2.4/1] w-full overflow-hidden rounded-xl shadow-lg lg:max-w-162.5 lg:justify-self-end">
             <Image
               src="/your_success.jpg"
               alt="Professionals collaborating on a business project"
