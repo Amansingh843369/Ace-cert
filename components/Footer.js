@@ -27,91 +27,91 @@ const navigation = [
 ];
 
 const focusClass =
-  "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE34A] focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(159_7_18)]";
+  "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9F0712] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-100";
 
-const linkClass = `inline-flex min-h-7 items-center text-sm text-slate-200 transition-colors hover:text-[#FFE34A] hover:underline hover:underline-offset-2 motion-reduce:transition-none ${focusClass}`;
+const linkClass = `inline-flex min-h-7 items-center text-sm text-slate-700 transition-colors hover:text-[#9F0712] hover:underline hover:underline-offset-2 motion-reduce:transition-none ${focusClass}`;
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="bg-white px-2 py-2 font-sans sm:px-4 sm:py-4">
-      <div className="relative mx-auto max-w-screen-2xl overflow-hidden rounded-2xl border border-slate-300 bg-[rgb(159_7_18)] px-5 pb-0 pt-7 text-white sm:px-8 sm:pt-9 lg:px-10 lg:pt-10">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Work With Us
-          </h2>
-          <a
-            href="mailto:info@ace-cert.com"
-            className={`w-fit break-all text-base font-bold tracking-tight hover:underline hover:underline-offset-4 sm:text-lg ${focusClass}`}
-          >
-            info@ace-cert.com
-          </a>
-        </div>
-
-        <div className="mt-9 grid gap-8 sm:mt-12 lg:grid-cols-[auto_auto_minmax(0,1fr)] lg:items-start lg:gap-x-14">
-          {navigation.map((group) => (
-            <nav key={group.title} aria-label={group.title}>
-              <h3 className="text-xs font-bold tracking-wide sm:text-sm">
-                {group.title}
-              </h3>
-              <ul className="mt-2 space-y-1">
-                {group.links.map((link) => (
-                  <li key={link.label}>
-                    {link.href.startsWith("mailto:") ? (
-                      <a href={link.href} className={linkClass}>
-                        {link.label}
-                      </a>
-                    ) : (
-                      <Link href={link.href} className={linkClass}>
-                        {link.label}
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-
-          <section aria-labelledby="more-certifications">
-            <h3
-              id="more-certifications"
-              className="text-xs font-bold tracking-wide sm:text-sm"
-            >
-              MORE CERTIFICATIONS &amp; STANDARDS
-            </h3>
-            <p className="mt-2 text-sm leading-7 text-slate-200">
-              {certifications.map((certification, index) => (
-                <span key={certification.code}>
-                  <Link href={certification.href} className={linkClass}>
-                    {certification.code}
-                  </Link>
-                  {index < certifications.length - 1 && (
-                    <span aria-hidden="true">, </span>
-                  )}
-                </span>
-              ))}
-            </p>
-          </section>
-        </div>
-
-        <div className="mt-8 border-t border-white/25 pt-4">
-          <p className="text-xs text-slate-200">
-            © {currentYear} ACE-CERT. All rights reserved.
-          </p>
-        </div>
-
-    <div
-          className="relative -mx-5 mt-4 h-[150px] overflow-hidden sm:-mx-8 sm:h-[210px] lg:-mx-10 lg:h-[280px]"
+      <div className="relative mx-auto max-w-screen-2xl overflow-hidden rounded-2xl border border-slate-300 bg-slate-100 px-5 pb-0 pt-7 text-slate-900 sm:px-8 sm:pt-9 lg:px-10 lg:pt-10">
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[150px] overflow-hidden sm:h-[210px] lg:h-[280px]"
           aria-hidden="true"
         >
           <div
             className="absolute inset-x-0 bottom-[-0.14em] select-none whitespace-nowrap text-center font-black leading-none tracking-[-0.075em] text-white"
-            style={{
-              fontSize: "clamp(7.5rem, 19vw, 23rem)",
-            }}
+            style={{ fontSize: "clamp(7.5rem, 19vw, 23rem)" }}
           >
             ACE-CERT
+          </div>
+        </div>
+
+        <div className="relative z-10">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              Work With Us
+            </h2>
+            <a
+              href="mailto:info@ace-cert.com"
+              className={`w-fit break-all text-base font-bold tracking-tight hover:text-[#9F0712] hover:underline hover:underline-offset-4 sm:text-lg ${focusClass}`}
+            >
+              info@ace-cert.com
+            </a>
+          </div>
+
+          <div className="mt-9 grid gap-8 sm:mt-12 lg:grid-cols-[auto_auto_minmax(0,1fr)] lg:items-start lg:gap-x-14">
+            {navigation.map((group) => (
+              <nav key={group.title} aria-label={group.title}>
+                <h3 className="text-xs font-bold tracking-wide sm:text-sm">
+                  {group.title}
+                </h3>
+                <ul className="mt-2 space-y-1">
+                  {group.links.map((link) => (
+                    <li key={link.label}>
+                      {link.href.startsWith("mailto:") ? (
+                        <a href={link.href} className={linkClass}>
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link href={link.href} className={linkClass}>
+                          {link.label}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+
+            <section aria-labelledby="more-certifications">
+              <h3
+                id="more-certifications"
+                className="text-xs font-bold tracking-wide sm:text-sm"
+              >
+                MORE CERTIFICATIONS &amp; STANDARDS
+              </h3>
+              <p className="mt-2 text-sm leading-7 text-slate-700">
+                {certifications.map((certification, index) => (
+                  <span key={certification.code}>
+                    <Link href={certification.href} className={linkClass}>
+                      {certification.code}
+                    </Link>
+                    {index < certifications.length - 1 && (
+                      <span aria-hidden="true">, </span>
+                    )}
+                  </span>
+                ))}
+              </p>
+            </section>
+          </div>
+
+          <div className="mt-8 border-t border-slate-300 pt-4">
+            <p className="text-xs text-slate-600">
+              © {currentYear} ACE-CERT. All rights reserved.
+            </p>
           </div>
         </div>
       </div>
