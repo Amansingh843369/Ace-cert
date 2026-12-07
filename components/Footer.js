@@ -1,12 +1,18 @@
 import Link from "next/link";
 import { certifications } from "../data/certifications";
 
+const isoCertifications = certifications.filter(
+  (certification) => certification.type === "ISO STANDARD",
+);
+const otherCertifications = certifications.filter(
+  (certification) => certification.type !== "ISO STANDARD",
+);
+
 const navigation = [
   {
     title: "OVERVIEW",
     links: [
       { label: "Home", href: "/" },
-      { label: "Certifications", href: "/certification" },
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
       { label: "Verify Certificate", href: "/validate_certificate" },
@@ -16,7 +22,6 @@ const navigation = [
         href: "mailto:info@ace-cert.com?subject=Website%20Feedback",
       },
       { label: "Sitemap", href: "/sitemap.xml" },
-      { label: "FAQ", href: "/faq" },
     ],
   },
 ];
@@ -33,12 +38,13 @@ export default function Footer() {
     <footer className="bg-white px-2 py-2 font-sans sm:px-4 sm:py-4">
       <div className="relative mx-auto max-w-screen-2xl overflow-hidden rounded-2xl border border-slate-300 bg-slate-100 px-5 pb-0 pt-7 text-slate-900 sm:px-8 sm:pt-9 lg:px-10 lg:pt-10">
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-10 z-0 h-[150px] overflow-hidden sm:h-[210px] lg:h-[280px]"
+          className="pointer-events-none absolute inset-x-0 bottom-30 z-0 h-[150px] overflow-hidden sm:h-[210px] lg:h-[280px]"
           aria-hidden="true"
+          style={{ containerType: "inline-size" }}
         >
           <div
             className="absolute inset-x-0 bottom-[-0.14em] select-none whitespace-nowrap text-center font-black leading-none tracking-[-0.075em] text-white"
-            style={{ fontSize: "clamp(9rem, 21vw, 25rem)" }}
+            style={{ fontSize: "clamp(3rem, 20cqw, 18rem)" }}
           >
             ACE-CERT
           </div>
@@ -88,15 +94,26 @@ export default function Footer() {
               >
                 MORE CERTIFICATIONS &amp; STANDARDS
               </h3>
-              <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 xl:grid-cols-5">
-                {certifications.map((certification) => (
-                  <li key={certification.code}>
-                    <Link href={certification.href} className={linkClass}>
-                      {certification.code}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-2 grid gap-x-4 gap-y-1 xl:grid-cols-6">
+                <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 xl:col-span-5 xl:grid-cols-5">
+                  {isoCertifications.map((certification) => (
+                    <li key={certification.code}>
+                      <Link href={certification.href} className={linkClass}>
+                        {certification.code}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 xl:grid-cols-1">
+                  {otherCertifications.map((certification) => (
+                    <li key={certification.code}>
+                      <Link href={certification.href} className={linkClass}>
+                        {certification.code}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </section>
           </div>
 

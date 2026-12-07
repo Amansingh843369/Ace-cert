@@ -33,11 +33,11 @@ export const certifications = [
   { code: 'ISO 27002', title: 'Information Security Controls', href: '/iso-27002-certification', type: 'ISO STANDARD' },
   { code: 'ISO 29001', title: 'Oil, Gas & Petrochemical Quality Management', href: '/iso-29001-certification', type: 'ISO STANDARD' },
   { code: 'ISO 55001', title: 'Asset Management System', href: '/iso-55001-certification', type: 'ISO STANDARD' },
+
   { code: 'HACCP', title: 'Hazard Analysis & Critical Control Points', href: '/haccp', type: 'FOOD SAFETY' },
   { code: 'GMP', title: 'Good Manufacturing Practices', href: '/gmp-certification', type: 'PRACTICE' },
   { code: 'GLP', title: 'Good Laboratory Practices', href: '/glp-certification', type: 'PRACTICE' },
   { code: 'GDP', title: 'Good Distribution Practices', href: '/gdp', type: 'PRACTICE' },
   { code: 'GWP', title: 'Good Warehousing Practices', href: '/gwp-certification', type: 'PRACTICE' },
   { code: 'GHP', title: 'Good Hygiene Practices', href: '/ghp-certification', type: 'PRACTICE' },
-  { code: 'CE Marking', title: 'European Product Conformity', href: '/contact?standard=CE%20Marking', type: 'REGULATORY' },
 ];
