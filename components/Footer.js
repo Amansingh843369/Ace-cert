@@ -7,6 +7,11 @@ const isoCertifications = certifications.filter(
 const ceCertification = certifications.find(
   (certification) => certification.code === "CE",
 );
+const isoCertificationsWithCe = isoCertifications.flatMap((certification) =>
+  certification.code === "ISO 22716" && ceCertification
+    ? [certification, ceCertification]
+    : [certification],
+);
 const isoCertificationsByColumn = Array.from({ length: 5 }, (_, column) =>
   isoCertifications
     .filter((_, index) => index % 5 === column)
@@ -77,13 +82,13 @@ export default function Footer() {
             </a>
           </div>
 
-          <div className="mt-9 grid gap-8 sm:mt-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start lg:gap-x-14">
+          <div className="mt-8 grid min-w-0 gap-8 sm:mt-10 sm:gap-10 lg:mt-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start lg:gap-x-10 xl:gap-x-14">
             {navigation.map((group) => (
               <nav key={group.title} aria-label={group.title}>
                 <h3 className="text-xs font-bold tracking-wide sm:text-sm">
                   {group.title}
                 </h3>
-                <ul className="mt-2 space-y-1">
+                <ul className="mt-2 grid grid-cols-2 gap-x-5 gap-y-1 sm:grid-cols-1">
                   {group.links.map((link) => (
                     <li key={link.label}>
                       {link.href.startsWith("mailto:") ? (
@@ -108,10 +113,19 @@ export default function Footer() {
               >
                 MORE CERTIFICATIONS &amp; STANDARDS
               </h3>
-              <div className="mt-2 grid gap-x-4 gap-y-1 xl:grid-cols-6">
-                <div className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 xl:col-span-5 xl:grid-cols-5">
+              <div className="mt-2 grid min-w-0 gap-x-4 gap-y-1 xl:grid-cols-6">
+                <ul className="grid grid-cols-2 gap-x-3 gap-y-1 min-[481px]:grid-cols-3 sm:gap-x-4 md:grid-cols-4 xl:hidden">
+                  {isoCertificationsWithCe.map((certification) => (
+                    <li key={certification.code} className="min-w-0">
+                      <Link href={certification.href} className={`${linkClass} max-w-full break-words`}>
+                        {certification.code}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <div className="hidden xl:col-span-5 xl:grid xl:grid-cols-5 xl:gap-x-4">
                   {isoCertificationsByColumn.map((column, columnIndex) => (
-                    <ul key={columnIndex} className="grid content-start gap-y-1">
+                    <ul key={columnIndex} className="grid min-w-0 content-start gap-y-1">
                       {column.map((certification) => (
                         <li key={certification.code}>
                           <Link href={certification.href} className={linkClass}>
@@ -122,10 +136,10 @@ export default function Footer() {
                     </ul>
                   ))}
                 </div>
-                <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 xl:grid-cols-1">
+                <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 min-[481px]:grid-cols-3 sm:gap-x-4 xl:mt-0 xl:grid-cols-1">
                   {otherCertifications.map((certification) => (
-                    <li key={certification.code}>
-                      <Link href={certification.href} className={linkClass}>
+                    <li key={certification.code} className="min-w-0">
+                      <Link href={certification.href} className={`${linkClass} max-w-full break-words`}>
                         {certification.code}
                       </Link>
                     </li>
@@ -135,7 +149,7 @@ export default function Footer() {
             </section>
           </div>
 
-          <div className="mt-8 border-t border-slate-300 pt-4">
+          <div className="mt-7 border-t border-slate-300 pt-4 sm:mt-8">
             <p className="text-xs text-slate-600">
               © {currentYear} ACE-CERT. All rights reserved.
             </p>

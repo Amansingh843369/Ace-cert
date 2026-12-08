@@ -47,7 +47,7 @@ export default function CertificationImportanceSection({
             </p>
             <h2
               id={id}
-              className="whitespace-nowrap text-[clamp(1rem,3vw,2.75rem)] font-extrabold leading-tight tracking-[-0.035em] text-[#111827]"
+              className="text-balance text-[clamp(1.25rem,3vw,2.75rem)] font-extrabold leading-tight tracking-[-0.035em] text-[#111827]"
             >
               Why is <span className="text-[#C10007]">{title}</span> Important?
             </h2>

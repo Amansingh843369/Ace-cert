@@ -249,7 +249,7 @@ export default function GdpCertificationPage() {
                 <div className="text-center lg:text-left">
                   <h2
                     id="importance-title"
-                    className="whitespace-nowrap text-[clamp(1rem,2.2vw,2rem)] font-extrabold leading-tight tracking-tight text-[#111827]"
+                    className="text-balance text-[clamp(1.25rem,2.2vw,2rem)] font-extrabold leading-tight tracking-tight text-[#111827]"
                   >
                     Why is <span className="text-[#C10007]">GDP</span> Important?
                   </h2>
