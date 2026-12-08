@@ -62,7 +62,7 @@ export default function CeCertificationPage() {
               {certification?.heroTitle ? (
                 <CertificationHeroTitle title={certification.heroTitle} highlightClass="text-[#C10007]" />
               ) : (
-                <>CE Marking <span className="text-[#C10007]">Support</span></>
+                <>CE Marking <span className="text-[#C10007]">Certification</span></>
               )}
             </h1>
             <h2 className="max-w-3xl px-2 text-pretty text-base font-medium leading-relaxed text-[#526581] sm:text-lg md:text-xl">
