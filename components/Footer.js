@@ -5,16 +5,22 @@ const isoCertifications = certifications.filter(
   (certification) => certification.type === "ISO STANDARD",
 );
 const ceCertification = certifications.find(
-  (certification) => certification.code === "CE CERT",
+  (certification) => certification.code === "CE",
+);
+const isoCertificationsByColumn = Array.from({ length: 5 }, (_, column) =>
+  isoCertifications
+    .filter((_, index) => index % 5 === column)
+    .flatMap((certification) =>
+      certification.code === "ISO 22716" && ceCertification
+        ? [certification, ceCertification]
+        : [certification],
+    ),
 );
 const otherCertifications = certifications.filter(
   (certification) =>
     certification.type !== "ISO STANDARD" &&
-    certification.code !== "CE CERT",
+    certification.code !== "CE",
 );
-const isoFooterCertifications = ceCertification
-  ? [...isoCertifications, ceCertification]
-  : isoCertifications;
 
 const navigation = [
   {
@@ -103,15 +109,19 @@ export default function Footer() {
                 MORE CERTIFICATIONS &amp; STANDARDS
               </h3>
               <div className="mt-2 grid gap-x-4 gap-y-1 xl:grid-cols-6">
-                <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 xl:col-span-5 xl:grid-cols-5">
-                  {isoFooterCertifications.map((certification) => (
-                    <li key={certification.code}>
-                      <Link href={certification.href} className={linkClass}>
-                        {certification.code}
-                      </Link>
-                    </li>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 xl:col-span-5 xl:grid-cols-5">
+                  {isoCertificationsByColumn.map((column, columnIndex) => (
+                    <ul key={columnIndex} className="grid content-start gap-y-1">
+                      {column.map((certification) => (
+                        <li key={certification.code}>
+                          <Link href={certification.href} className={linkClass}>
+                            {certification.code}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   ))}
-                </ul>
+                </div>
                 <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 xl:grid-cols-1">
                   {otherCertifications.map((certification) => (
                     <li key={certification.code}>

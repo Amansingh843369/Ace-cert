@@ -75,7 +75,7 @@ export default function CeCertificationPage() {
             <div className="order-1 flex w-full justify-center lg:items-stretch lg:w-[46%]">
               <figure className="relative aspect-[4/3] w-full max-w-[520px] overflow-hidden rounded-2xl bg-slate-50 ring-1 ring-black/5 sm:rounded-[1.5rem] lg:aspect-auto lg:h-full">
                 <Image
-                  src="/certification-hero.png"
+                  src="/ce-marking-compliance.png"
                   alt="ACE-CERT CE Marking compliance support"
                   fill
                   priority
