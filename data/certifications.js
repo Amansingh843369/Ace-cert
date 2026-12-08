@@ -40,4 +40,5 @@ export const certifications = [
   { code: 'GDP', title: 'Good Distribution Practices', href: '/gdp', type: 'PRACTICE' },
   { code: 'GWP', title: 'Good Warehousing Practices', href: '/gwp-certification', type: 'PRACTICE' },
   { code: 'GHP', title: 'Good Hygiene Practices', href: '/ghp-certification', type: 'PRACTICE' },
+  { code: 'CE CERT', title: 'European Conformity Marking', href: '/ce-certification', type: 'REGULATORY' },
 ];

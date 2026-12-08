@@ -4,9 +4,17 @@ import { certifications } from "../data/certifications";
 const isoCertifications = certifications.filter(
   (certification) => certification.type === "ISO STANDARD",
 );
-const otherCertifications = certifications.filter(
-  (certification) => certification.type !== "ISO STANDARD",
+const ceCertification = certifications.find(
+  (certification) => certification.code === "CE CERT",
 );
+const otherCertifications = certifications.filter(
+  (certification) =>
+    certification.type !== "ISO STANDARD" &&
+    certification.code !== "CE CERT",
+);
+const isoFooterCertifications = ceCertification
+  ? [...isoCertifications, ceCertification]
+  : isoCertifications;
 
 const navigation = [
   {
@@ -96,7 +104,7 @@ export default function Footer() {
               </h3>
               <div className="mt-2 grid gap-x-4 gap-y-1 xl:grid-cols-6">
                 <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 xl:col-span-5 xl:grid-cols-5">
-                  {isoCertifications.map((certification) => (
+                  {isoFooterCertifications.map((certification) => (
                     <li key={certification.code}>
                       <Link href={certification.href} className={linkClass}>
                         {certification.code}

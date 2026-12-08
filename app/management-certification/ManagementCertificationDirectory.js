@@ -6,13 +6,13 @@ import Image from 'next/image';
 import { ArrowUpRight, Search, Settings2 } from 'lucide-react';
 import { certifications as ISO_STANDARDS } from '../../data/certifications';
 
-const DIRECTORY_STANDARDS = ISO_STANDARDS.filter(({ code }) => code !== 'CE Marking');
+const DIRECTORY_STANDARDS = ISO_STANDARDS;
 
 export default function ManagementCertificationDirectory({ initialStandards }) {
   const [query, setQuery] = useState('');
   const standards = useMemo(
     () => Array.isArray(initialStandards) && initialStandards.length > 0
-      ? initialStandards.filter(({ code }) => code !== 'CE Marking')
+      ? initialStandards
       : DIRECTORY_STANDARDS,
     [initialStandards]
   );

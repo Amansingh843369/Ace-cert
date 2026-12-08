@@ -34,7 +34,6 @@ export default function ServicesSection({
   content = {},
 }) {
   const services = certificationItems
-    .filter(({ code }) => code !== 'CE Marking')
     .filter(({ code, title, href }) =>
       !excludedHomepageServicePattern.test(
         [code, title, href]
