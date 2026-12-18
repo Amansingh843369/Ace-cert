@@ -34,7 +34,7 @@ const nextConfig = {
       "font-src 'self' data: https://design-system-static.sanity.io https://*.sanity.io",
       "style-src 'self' 'unsafe-inline' https://*.sanity.io",
       "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://core.sanity-cdn.com https://*.sanity.io",
-      "connect-src 'self' https://*.api.sanity.io https://*.sanity.io https://*.sanity-cdn.com wss://*.api.sanity.io wss://*.sanity.io",
+      "connect-src 'self' https://registry.npmjs.org https://sanity-cdn.com https://sanity-cdn.work https://*.api.sanity.io https://*.sanity.io https://*.sanity-cdn.com wss://*.api.sanity.io wss://*.sanity.io",
       "frame-src https://*.sanity.io https://*.sanity.studio",
       ...(isProduction ? ['upgrade-insecure-requests'] : []),
     ].join('; ');
