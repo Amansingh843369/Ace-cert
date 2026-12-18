@@ -39,8 +39,8 @@ export const certificationImages = {
   GDP: "/gdp.jpeg",
   GWP: "/gwp.jpeg",
   GHP: "/ghp.jpeg",
-  "CE": "/ce-marking-compliance.png",
-  "CE Marking": "/certification-hero.png",
+  "CE": "/ce-marking-compliance.webp",
+  "CE Marking": "/certification-hero.webp",
 };
 
 export const certificationDetailImages = {
@@ -84,8 +84,8 @@ export const certificationDetailImages = {
   GDP: "/big images/gdp.jpg",
   GWP: "/big images/gwp.jpg",
   GHP: "/big images/GHP.jpg",
-  "CE": "/ce-marking-compliance.png",
-  "CE Marking": "/ce-marking-eu-conformity.png",
+  "CE": "/ce-marking-compliance.webp",
+  "CE Marking": "/ce-marking-eu-conformity.webp",
 };
 
 export const certificationCodeToSlug = (code) =>
